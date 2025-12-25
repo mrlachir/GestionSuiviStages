@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.StageDetailController"
+            prefWidth="800" prefHeight="600">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 20;">
+            <Label fx:id="lblTitle" text="Détails du Stage" textFill="white" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblSubtitle" text="Stagiaire - Entreprise" textFill="#bdc3c7" style="-fx-font-size: 14px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <Tab text="📅 Jalons &amp; Planning">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtJalonTitre" promptText="Titre du Jalon (ex: Mi-parcours)" prefWidth="300"/>
+                        <DatePicker fx:id="dpJalonDate" promptText="Date prévue"/>
+                        <Button text="Ajouter" onAction="#addJalon" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    </HBox>
+                    <TableView fx:id="tableJalons" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colJalonTitre" text="Titre" prefWidth="300"/>
+                            <TableColumn fx:id="colJalonDate" text="Date" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="🎓 Évaluations &amp; Notes">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #f1c40f; -fx-padding: 15; -fx-background-radius: 5;">
+                        <Label text="Moyenne Générale :" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="lblMoyenne" text="-- / 20" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtEvalCritere" promptText="Critère (ex: Technique)" prefWidth="250"/>
+                        <TextField fx:id="txtEvalNote" promptText="Note /20" prefWidth="80"/>
+                        <TextField fx:id="txtEvalPoids" promptText="Coeff." prefWidth="60"/>
+                        <Button text="Noter" onAction="#addEvaluation" style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+                    </HBox>
+
+                    <TableView fx:id="tableEvaluations" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colEvalCritere" text="Critère" prefWidth="250"/>
+                            <TableColumn fx:id="colEvalNote" text="Note /20" prefWidth="100"/>
+                            <TableColumn fx:id="colEvalPoids" text="Coefficient" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="📂 Rapports">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtRapportUrl" promptText="Lien ou Chemin du fichier" prefWidth="400"/>
+                        <Button text="Enregistrer Dépôt" onAction="#addRapport" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    </HBox>
+                    <TableView fx:id="tableRapports" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colRapportDate" text="Date de Dépôt" prefWidth="150"/>
+                            <TableColumn fx:id="colRapportUrl" text="Lien / Fichier" prefWidth="400"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10;">
+            <Button text="Fermer" onAction="#closeWindow" prefWidth="100"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

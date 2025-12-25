@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.EntrepriseController"
+      spacing="15" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Nouvelle Entreprise" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtNom" promptText="Nom de l'entreprise (ex: OCP, Capgemini)"/>
+    <TextField fx:id="txtVille" promptText="Ville (ex: Casablanca)"/>
+
+    <Button text="Enregistrer Entreprise" onAction="#handleSave"
+            style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+
+    <Label fx:id="lblStatus" text=""/>
+</VBox>

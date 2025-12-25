@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.TuteurController"
+      spacing="15" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Ajouter un Tuteur" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtNom" promptText="Nom du Tuteur"/>
+    <TextField fx:id="txtEmail" promptText="Email du Tuteur"/>
+
+    <Label text="Entreprise d'appartenance :" />
+    <ComboBox fx:id="cmbEntreprise" promptText="Sélectionnez une entreprise" prefWidth="200"/>
+
+    <Button text="Enregistrer Tuteur" onAction="#handleSave"
+            style="-fx-background-color: #673AB7; -fx-text-fill: white;"/>
+
+    <Label fx:id="lblStatus" text=""/>
+</VBox>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.MainController"
+            stylesheets="@../css/style.css"
+            prefWidth="900" prefHeight="600">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="5">
+            <Label text="Gestion Stages" styleClass="sidebar-title"/>
+
+            <Separator opacity="0.1"/>
+
+            <Button text="🏠  Accueil" onAction="#showHome" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="🎓  Stagiaires" onAction="#openStagiaires" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="🏢  Entreprises" onAction="#openEntreprises" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="👨‍🏫  Tuteurs" onAction="#openTuteurs" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="📝  Créer Stage" onAction="#openStages" styleClass="nav-button" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-padding: 20;">
+            <Label text="Chargement..." />
+        </StackPane>
+    </center>
+
+</BorderPane>
